@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Heart Disease Predictor</title>
+  <link rel="shortcut icon" href="{{ url_for('static', filename='diabetes-favicon.ico') }}">
+  <script src="https://kit.fontawesome.com/5f3f547070.js" crossorigin="anonymous"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      background-image: url('https://images.nursinganswers.net/collections/heart-disease.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: white;
+    }
+
+    .title {
+      text-align: left;
+      padding: 40px;
+    }
+
+    .title h1 {
+      font-size: 48px;
+      font-weight: 700;
+      text-shadow: 2px 2px 4px #000;
+    }
+
+    .results {
+      padding-left: 40px;
+      max-width: 60%;
+    }
+
+    .results h1 {
+      font-size: 36px;
+      background-color: rgba(0, 0, 0, 0.7);
+      padding: 20px;
+      border-radius: 10px;
+      text-shadow: 1px 1px 3px #000;
+    }
+
+    .danger {
+      color: #ff4d4d;
+    }
+
+    .safe {
+      color: #4dff4d;
+    }
+
+    .footer {
+      background-color: rgba(0, 0, 0, 0.6);
+      padding: 10px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    .footer-description {
+      font-weight: bold;
+    }
+
+    .contact a {
+      margin-left: 15px;
+      color: white;
+      transition: transform 0.3s ease;
+    }
+
+    .contact a:hover {
+      transform: scale(1.2);
+      color: #ffcc00;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Page Title -->
+  <div class="title">
+    <h1>Heart Disease Predictor</h1>
+  </div>
+
+  <!-- Result Section (Left Side) -->
+  <div class="results">
+    {% if prediction==1 %}
+      <h1 class="danger">🚨 Urgent Alert: Possible Heart Disease Detected!</h1>
+    {% elif prediction==0 %}
+      <h1 class="safe">✅ Good News: You’re Heart-Healthy!</h1>
+    {% endif %}
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p class="footer-description">Created with ❤️ by <strong>ATTADA KARTHIK</strong></p>
+    <div class="contact">
+      <a target="_blank" href="https://github.com/HAIKARTHIK214"><i class="fab fa-github fa-lg contact-icon"></i></a>
+      <a target="_blank" href="https://www.linkedin.com/in/attada-karthik-03656b2ba/"><i class="fab fa-linkedin fa-lg contact-icon"></i></a>
+      <a target="_blank" href="https://www.instagram.com/mr__jax.11/"><i class="fab fa-instagram fa-lg contact-icon"></i></a>
+    </div>
+  </div>
+
+</body>
+</html>
